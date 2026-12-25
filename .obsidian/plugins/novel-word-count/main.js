@@ -2021,7 +2021,7 @@ var NovelWordCountPlugin = class extends import_obsidian6.Plugin {
     });
   }
   async updateDisplayedCounts(file = null) {
-    var _a, _b;
+    var _a, _b, _c;
     const debugEnd = this.debugHelper.debugStart(
       `updateDisplayedCounts [${file == null ? "ALL" : file.path}]`
     );
@@ -2041,6 +2041,7 @@ var NovelWordCountPlugin = class extends import_obsidian6.Plugin {
       "/"
     );
     document.documentElement.style.setProperty("--novel-word-count-opacity", `${this.settings.labelOpacity}`);
+    this.setContainerClass((_a = fileExplorerLeaf == null ? void 0 : fileExplorerLeaf.view) == null ? void 0 : _a.containerEl);
     const drawers = [this.app.workspace.leftSplit, this.app.workspace.rightSplit];
     let hasMobileDrawer = false;
     for (const drawer of drawers) {
@@ -2056,7 +2057,7 @@ var NovelWordCountPlugin = class extends import_obsidian6.Plugin {
     }
     const fileExplorerView = fileExplorerLeaf.view;
     const fileItems = fileExplorerView.fileItems;
-    if (!hasMobileDrawer && ((_a = fileExplorerView == null ? void 0 : fileExplorerView.headerDom) == null ? void 0 : _a.navButtonsEl)) {
+    if (!hasMobileDrawer && ((_b = fileExplorerView == null ? void 0 : fileExplorerView.headerDom) == null ? void 0 : _b.navButtonsEl)) {
       fileExplorerView.headerDom.navButtonsEl.setAttribute(
         "data-novel-word-count-plugin",
         this.nodeLabelHelper.getNodeLabel(vaultCount)
@@ -2086,7 +2087,7 @@ var NovelWordCountPlugin = class extends import_obsidian6.Plugin {
         path
       );
       const item = fileItems[path];
-      ((_b = item.titleEl) != null ? _b : item.selfEl).setAttribute(
+      ((_c = item.titleEl) != null ? _c : item.selfEl).setAttribute(
         "data-novel-word-count-plugin",
         this.nodeLabelHelper.getNodeLabel(counts)
       );
@@ -2114,7 +2115,7 @@ var NovelWordCountPlugin = class extends import_obsidian6.Plugin {
     });
   }
   setContainerClass(container) {
-    if (!container) {
+    if (!container || typeof container.toggleClass !== "function") {
       this.debugHelper.debug("No container was passed to setContainerClass");
       return;
     }
